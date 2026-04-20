@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adithep-Flower Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #1a1a2e; color: #facc15; }
+        .card { background-color: #16213e; border: 1px solid #0f3460; }
+        .btn-primary { background-color: #e94560; color: #facc15; }
+        .btn-secondary { background-color: #533483; color: #facc15; }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-4xl font-bold text-center mb-8 text-yellow-300">Adithep-Flower Store</h1>
+        <div class="flex justify-center space-x-4 mb-8">
+            <a href="{{ url_for('add_flower') }}" class="btn-primary px-4 py-2 rounded hover:bg-red-700">Add Flower</a>
+            <a href="{{ url_for('categories') }}" class="btn-secondary px-4 py-2 rounded hover:bg-purple-700">Manage Categories</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for flower in flowers %}
+            <div class="card rounded-lg shadow-lg p-4">
+                <img src="https://via.placeholder.com/150x150/533483/facc15?text={{ flower.name }}" alt="{{ flower.name }}" class="w-full h-32 object-cover rounded mb-4">
+                <h2 class="text-xl font-semibold mb-2 text-yellow-300">{{ flower.name }}</h2>
+                <p class="text-yellow-200 mb-2">Price: ${{ flower.price }}</p>
+                <p class="text-yellow-200 mb-4">Category: {{ flower.category_name }}</p>
+                <div class="flex space-x-2">
+                    <a href="{{ url_for('edit_flower', id=flower.id) }}" class="btn-secondary px-3 py-1 rounded text-sm hover:bg-purple-700">Edit</a>
+                    <a href="{{ url_for('delete_flower', id=flower.id) }}" class="bg-red-600 px-3 py-1 rounded text-sm hover:bg-red-700" onclick="return confirm('Are you sure?')">Delete</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
